@@ -33,7 +33,7 @@ jobs:
       - name: Isi file pengisi supaya APK jadi 70 MB
         working-directory: ZyroToolsApp
         run: |
-          SIZE=$(stat -c%s app/build/outputs/apk/debug/app-debug.apk)
+          SIZE=$(stat -c%s app/build/outputs/apk/user/debug/app-user-debug.apk)
           PAD=$((TARGET_BYTES - SIZE))
           echo "Ukuran asli: $SIZE byte, pengisi: $PAD byte"
           if [ "$PAD" -gt 0 ]; then
@@ -44,10 +44,13 @@ jobs:
         working-directory: ZyroToolsApp
         run: |
           gradle assembleDebug --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk ZyroTools-V6.6-alpha.apk
-          ls -l ZyroTools-V6.6-alpha.apk
+          cp app/build/outputs/apk/user/debug/app-user-debug.apk ZyroTools-V6.7-alpha-PENGGUNA.apk
+          cp app/build/outputs/apk/dev/debug/app-dev-debug.apk ZyroTools-V6.7-alpha-DEV.apk
+          ls -l ZyroTools-V6.7-alpha-*.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ZyroTools-V6.6-alpha
-          path: ZyroToolsApp/ZyroTools-V6.6-alpha.apk
+          name: ZyroTools-V6.7-alpha
+          path: |
+            ZyroToolsApp/ZyroTools-V6.7-alpha-PENGGUNA.apk
+            ZyroToolsApp/ZyroTools-V6.7-alpha-DEV.apk
